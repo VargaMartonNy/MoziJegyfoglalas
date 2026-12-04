@@ -8,6 +8,7 @@ namespace MoziJegyfoglalasDoga
         // Az ülőhelyek egyszerű számozott listát alkotnak: 1, 2, ..., 20.
         // Egyetlen, EGYDIMENZIÓS tömb: false = szabad, true = foglalt.
         private static bool[] Foglalt = new bool[20];
+        
 
         private static void Main(string[] args)
         {
@@ -98,9 +99,11 @@ namespace MoziJegyfoglalasDoga
                 if (!Foglalt[reserve-1])
                 {
                     Foglalt[reserve - 1] = true;
+                    Console.WriteLine("Sikeres helyfoglaás");
                     Console.WriteLine($"Jegyár: {HelyAra(reserve)}Ft");
                     break;
                 }
+                Console.WriteLine("Elutasítva! Adatok változatlanok.");
                 Console.WriteLine($"A(z) {reserve} sorszámú hely már foglalt!");
                 
             }
@@ -136,13 +139,37 @@ namespace MoziJegyfoglalasDoga
         // 4. FELADAT – 25 pont
         private static void Statisztika()
         {
-            Console.WriteLine("TODO: foglalt/szabad helyek, bevétel és kihasználtság.");
+            int num_foglalt = 0;
+            int num_szabad = 0;
+            int sum = 0;
+
+            for(int i=0; i<Foglalt.Length; i++)
+            {
+                //Console.WriteLine(Foglalt[i]);
+                if (Foglalt[i]) { num_foglalt++; sum += HelyAra(i+1); } else { num_szabad++; };
+            }
+            Console.WriteLine($"{"Szabad helyek száma: ",-25} {$"{num_szabad}db",10}");
+            Console.WriteLine($"{"Foglalt helyek száma: ", -25} {$"{num_foglalt}db", 10}");
+            Console.WriteLine();
+            Console.WriteLine($"{"Bevétel: ",-25} {$"{sum}Ft",10}");
+            Console.WriteLine($"{"Kihasználtság: ",-25} {$"{(double)num_foglalt/20*100}%",10}");
         }
 
         // 5. FELADAT – 15 pont
         private static void ElsoSzabadHely()
-        {
-            Console.WriteLine("TODO: a legkisebb számú szabad hely megkeresése.");
+        { int szabadhely_szama = -1;
+            for(int i =0; i<Foglalt.Length; i++)
+            {
+                if (!Foglalt[i]) { 
+                    szabadhely_szama = i + 1;
+                    Console.WriteLine($"Első Szabad hely száma: {szabadhely_szama}");
+                    break;
+                }
+            }
+            if (szabadhely_szama == -1)
+            {
+                Console.WriteLine("Nincs Szabad hely.");
+            }
         }
     }
 }
