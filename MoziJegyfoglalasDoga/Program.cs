@@ -67,16 +67,16 @@ namespace MoziJegyfoglalasDoga
         // 1. FELADAT – 15 pont
         private static void HelyekKiirasa()
         {
+            Console.WriteLine($"{"Sorszám", -10} {"Státusz", 10} {"Ár", 10}\n");
             for(int i = 0; i<Foglalt.Length; i++)
-            {
-                Console.Write($"{i+1}. hely:\t");
+            { 
                 if (Foglalt[i])
                 {
-                    Console.WriteLine("X");
+                    Console.WriteLine($"{$"{i+1}. hely",-10} {"X",10} {$"{HelyAra(i+1)}Ft",10}");
                 }
                 else
                 {
-                    Console.WriteLine("O");
+                    Console.WriteLine($"{$"{i + 1}. hely",-10} {"O",10} {$"{HelyAra(i + 1)}Ft",10}");
                 }
             }
         }
@@ -84,7 +84,22 @@ namespace MoziJegyfoglalasDoga
         // 2. FELADAT – 25 pont
         private static void Foglalas()
         {
-            Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
+            int reserve;
+            bool canReserved = false;
+            while (true) 
+            {
+                reserve = SzamBekeres("Kérem adja meg a lefoglalni kívánt hely számát: ");
+
+                if (!Foglalt[reserve-1])
+                {
+                    Foglalt[reserve - 1] = true;
+                    Console.WriteLine($"Jegyár: {HelyAra(reserve)}Ft");
+                    break;
+                }
+                Console.WriteLine($"A(z) {reserve} sorszámú hely már foglalt!");
+                
+            }
+            
         }
 
         // 3. FELADAT – 20 pont
