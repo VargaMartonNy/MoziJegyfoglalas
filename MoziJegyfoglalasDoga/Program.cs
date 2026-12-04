@@ -85,10 +85,15 @@ namespace MoziJegyfoglalasDoga
         private static void Foglalas()
         {
             int reserve;
-            bool canReserved = false;
             while (true) 
             {
                 reserve = SzamBekeres("Kérem adja meg a lefoglalni kívánt hely számát: ");
+
+                if (!(reserve >= 1 && reserve <= 20))
+                {
+                    Console.WriteLine($"A helyek sorszáma 1-20 -ig terjed. Kérem válasszon a tartományon belül.");
+                    continue;
+                }
 
                 if (!Foglalt[reserve-1])
                 {
@@ -105,7 +110,27 @@ namespace MoziJegyfoglalasDoga
         // 3. FELADAT – 20 pont
         private static void Lemondas()
         {
-            Console.WriteLine("TODO: egy meglévő foglalás lemondása.");
+            int reserve;
+            while (true)
+            {
+                reserve = SzamBekeres("Kérem adja meg a lemondani kívánt hely számát: ");
+
+                if (!(reserve >= 1 && reserve <= 20))
+                {
+                    Console.WriteLine($"A helyek sorszáma 1-20 -ig terjed. Kérem válasszon a tartományon belül.");
+                    continue;
+                }
+
+                if (Foglalt[reserve - 1])
+                {
+                    Foglalt[reserve - 1] = false;
+                    Console.WriteLine($"{reserve} sorszámú helylefoglalás lemondva");
+                    break;
+                }
+                Console.WriteLine($"A(z) {reserve} sorszámú hely nincs lefoglalva!");
+
+            }
+
         }
 
         // 4. FELADAT – 25 pont
